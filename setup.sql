@@ -11,4 +11,4 @@ drop policy if exists "Public can view registrations" on public.registrations;
 create policy "Public can view registrations" on public.registrations for select to anon,authenticated using(true);
 drop policy if exists "Public can register" on public.registrations;
 create policy "Public can register" on public.registrations for insert to anon,authenticated with check(char_length(username) between 3 and 20 and username ~ '^[A-Za-z0-9_]+$' and event_name in ('Wolf Survival','Lion King Battle','Tiger Hunting','Crocodile Challenge','Sky Hunter','Wild World Challenge') and points=0);
--- No public update/delete policy; manage scores from Supabase dashboard.
+-- No public update/delete policy; manage scores from Supabase dashboard.\n\n-- Add participant email to collect an address for confirmation messages.\nalter table public.registrations add column if not exists email text;\n
